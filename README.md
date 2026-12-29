@@ -1,5 +1,23 @@
 # SIDE-frobenius
 
+**The pair {2, 3} and the indicial root.** This kernel compiles the property that singles out the pair {2, 3}, the two relations of the modular group's generators, and the step of the route through the indicial equation at a regular singular point.
+
+## What this kernel proves, and how to check it
+
+Each statement is a theorem at tag `v0.1.0`. Build at the tag, open the file at the line, and run `#print axioms` on the name.
+
+| Statement | Declaration | File and line | Standing |
+|---|---|---|---|
+| ab − a − b = 1 at (a, b) = (2, 3). | `g_two_three` | `SIDEFrobenius/Indicial.lean` :65 | derived |
+| ab − a − b ≥ 2 at every other pair 2 ≤ a < b: the Frobenius number is 1 at (2, 3) alone. | `g_two_three_minimal` | same file :68 | derived |
+| S² = −1 and (ST)³ = −1 in SL₂(ℤ). | `S_squared`, `ST_cubed` | same file :95, :98 | derived |
+| For the quadratic r² + r + 1/4 = 0, −r = 1/2. | `indicial_forces_half` | same file :54 | derived for a quadratic; the reading as an indicial equation is written in the paper |
+
+**The paper.** *The Pair {2, 3} and the Seven Quadratic Fields of Conductor Dividing 24* develops it. *The Third Identity Element of Arithmetic* and *Paths to the Critical Line* cite it. Deposited at Zenodo; the monograph's record for all versions is 10.5281/zenodo.19675355.
+
+## Build and history
+
+
 SIDE-frobenius compiles, over Mathlib, statements in ℚ, ℤ and 2 × 2 integer matrices. r² + r + 1/4 = (r + 1/2)², so its only root is r = −1/2 (indicial_factor, indicial_root_unique); r ↦ −1 − r fixes only −1/2 (indicial_reflect_fixed_iff); g(a, b) = ab − a − b is 1 at (2, 3) and at least 2 at every other pair 2 ≤ a < b (g_two_three, g_two_three_minimal); and S² = −1, (ST)³ = −1 for S = [[0, −1], [1, 0]], T = [[1, 1], [0, 1]] (S_squared, ST_cubed). Its headline statement, at v0.1.0 = 2efe9f2:
 
     theorem indicial_forces_half (r : ℚ) (h : r ^ 2 + r + 1 / 4 = 0) : -r = 1 / 2
